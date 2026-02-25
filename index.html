@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Famille Connect</title>
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <h1>Famille Connect</h1>
+    <button onclick="login()">Login</button>
+  </div>
+
+
+  <!-- HOME SCREEN -->
+  <div id="home-screen" style="display:none;">
+
+    <h2>Bienvenue 👋</h2>
+    <p id="user-id"></p>
+
+    <!-- FAMILY ACTIONS -->
+    <div id="family-actions">
+      <button onclick="createFamily()">Créer une famille</button>
+      <br><br>
+
+      <input id="family-code-input" placeholder="Entrer code famille" />
+      <button onclick="joinFamily()">Rejoindre</button>
+    </div>
+
+    <!-- CHAT SECTION -->
+    <hr>
+
+    <div id="chat-section" style="display:none;">
+      <h3>Chat famille 💬</h3>
+
+      <div id="messages"
+        style="border:1px solid #ccc;
+               height:200px;
+               overflow:auto;
+               margin-bottom:10px;
+               padding:5px;">
+      </div>
+
+      <input id="message-input" placeholder="Écrire un message..." />
+      <button onclick="sendMessage()">Envoyer</button>
+    </div>
+
+  </div>
+
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module" src="main.js"></script>
+
+</body>
+</html>
