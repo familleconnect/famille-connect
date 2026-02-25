@@ -1,3 +1,4 @@
+// 🔥 IMPORT FIREBASE
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -16,23 +17,25 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-// 🔥 CONFIG FIREBASE (REMPLACE PAR LA TIENNE)
+// 🔥 CONFIG FIREBASE (TA VRAIE CONFIG)
 const firebaseConfig = {
-  apiKey: "TA_CLE_API",
-  authDomain: "TON_PROJET.firebaseapp.com",
-  projectId: "TON_PROJET",
-  storageBucket: "TON_PROJET.appspot.com",
-  messagingSenderId: "XXXX",
-  appId: "XXXX"
+  apiKey: "AIzaSy....",
+  authDomain: "famille-connect.firebaseapp.com",
+  projectId: "famille-connect",
+  storageBucket: "famille-connect.appspot.com",
+  messagingSenderId: "1002302753222",
+  appId: "1:1002302753222:web:.....",
+  measurementId: "G-....."
 };
 
-// 🔥 Initialisation
+
+// 🔥 INITIALISATION
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
 
-// 🔐 LOGIN
+// 🔐 LOGIN ANONYME
 window.login = async function () {
   try {
     await signInAnonymously(auth);
@@ -43,7 +46,7 @@ window.login = async function () {
 };
 
 
-// 👀 Quand utilisateur connecté
+// 👀 SURVEILLANCE CONNEXION
 onAuthStateChanged(auth, (user) => {
   if (user) {
     console.log("Utilisateur connecté :", user.uid);
